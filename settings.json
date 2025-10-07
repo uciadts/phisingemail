@@ -1,0 +1,24 @@
+{
+    "workbench.colorTheme": "Default High Contrast",
+    "workbench.editorAssociations": {
+        "*.exe": "default"
+    },
+    "workbench.iconTheme": "vscode-icons",
+    "workbench.editor.empty.hint": "hidden",
+    "json.schemas": [
+        
+    ],
+    
+    "code-runner.executorMap": {
+        "javascript": "node",
+        "php": "C:\\xampp\\php\\php.exe",
+        "python": "python",
+        "perl": "perl",
+        "ruby": "C:\\Ruby23-x64\\bin\\ruby.exe",
+        "go": "go run",
+        "html": "\"C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe\"",
+        "java": "cd $dir && javac $fileName && java $fileNameWithoutExt",
+        "c": "cd $dir && gcc $fileName -o $fileNameWithoutExt && $dir$fileNameWithoutExt"
+    
+}
+}

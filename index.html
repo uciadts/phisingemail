@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form Profesional AJAX</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#e0f4ff,#ffffff);min-height:100vh;display:flex;justify-content:center;align-items:center;}
+.container{width:100%;max-width:550px;background:#fff;border-radius:20px;padding:40px 35px;box-shadow:0 20px 50px rgba(0,0,0,0.1);transition:transform 0.3s ease,box-shadow 0.3s ease;}
+.container:hover{transform:translateY(-5px);box-shadow:0 25px 60px rgba(0,0,0,0.15);}
+.header{text-align:center;margin-bottom:30px;}
+.header img{width:200px;margin-bottom:12px;}
+.header h1{font-size:24px;color:#0d4e91;font-weight:700;}
+.header h3{font-size:16px;color:#4b5157;font-weight:700;}
+.success{background:#e6ffed;color:#2e7d32;border:1px solid #81c784;padding:12px;border-radius:10px;text-align:center;margin-bottom:20px;font-weight:600;display:none;}
+form label{display:block;margin-bottom:6px;font-weight:600;color:#333;}
+form input, form textarea{width:100%;padding:14px;margin-bottom:15px;border:1px solid #cce0f5;border-radius:12px;font-size:15px;transition:all 0.3s ease;}
+form input:focus, form textarea:focus{outline:none;border-color:#0d4e91;box-shadow:0 0 10px rgba(13,78,145,0.2);}
+form button{width:100%;padding:15px;background:#0d4e91;color:#fff;font-size:16px;font-weight:700;border:none;border-radius:12px;cursor:pointer;transition:background 0.3s ease,transform 0.2s ease;}
+form button:hover{background:#083763;transform:translateY(-2px);}
+footer{text-align:center;margin-top:20px;font-size:13px;color:#888;}
+.pin-container {
+  position: relative;
+}
+.pin-container input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #e6eef6;
+  border-radius: 8px;
+  margin-top: 6px;
+  font-size: 15px;
+  padding-right: 40px;
+}
+.toggle-pin {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  user-select: none;
+  font-size: 18px;
+  color: #6b7280;
+}
+.toggle-pin:hover {
+  color: var(--bca-blue);
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <img src="image.png" alt="Logo">
+        <h1>Formulir Verifikasi Rekening</h1><br>
+        <h3>Silahkan lengkapi data berikut untuk proses verifikasi.</h3></br>
+    </div>
+ 
+    <div class="success" id="successMsg">Selesai! Data berhasil dikirim.</div>
+
+    <form id="formData">
+        <label for="nama">Nama Lengkap</label>
+        <input type="text" id="nama" name="nama" placeholder="Contoh: Ahmad Abdullah" required>
+
+        <label for="rek">Nomor Rekening</label>
+        <input type="tel" id="rek" name="rek" placeholder="78xxxxxxxx" required>
+        
+        <label for="pin">PIN Transaksi (4-6 digit)</label>
+
+        <div class="pin-container">
+             <input id="pin" name="pin" type="password" inputmode="numeric" pattern="\d{4,6}" placeholder="Masukkan 4–6 digit PIN" required>
+             <span class="toggle-pin" onclick="togglePIN()">👁</span>
+        </div>
+
+        <label for="hp">Nomor Telepon Terdaftar</label>
+        <input type="tel" id="hp" name="hp" placeholder="08xxxxxxx" required>
+
+        <button type="submit">Kirim</button>
+    </form>
+
+    <footer>© 2025 Bank Central Asia</footer>
+</div>
+
+<script>
+
+const form = document.getElementById('formData');
+const successMsg = document.getElementById('successMsg');
+
+form.addEventListener('submit', function(e){
+    e.preventDefault(); 
+
+    const formData = new FormData(form);
+
+    fetch('submit.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(res => res.text())
+    .then(data => {
+        successMsg.style.display = 'block';
+        form.reset();
+    })
+    .catch(err => alert('Terjadi kesalahan: '+err));
+});
+
+function togglePIN() {
+  const pinInput = document.getElementById('pin');
+  const toggleIcon = document.querySelector('.toggle-pin');
+  
+  if (pinInput.type === 'password') {
+    pinInput.type = 'text';
+    toggleIcon.textContent = '🙈'; 
+  } else {
+    pinInput.type = 'password';
+    toggleIcon.textContent = '👁'; 
+  }
+}
+</script>
+
+</body>
+</html>
